@@ -1,0 +1,55 @@
+DP Class
+
+- Dynamic Programming is the technique of calculating a recursive function with the storage of the intermediate results in the recursion, aiming to avoid recalculation
+ - With recursion, you can also think calculating an answer for some states that depends on the answer of other states. Not always this means the solution is recursive
+ - Anything can be DP if you want (for AtCoder, at least)
+ - Examples: Take or not take, linear recurrence, psum, Catalan number
+ - If you do "DP" without memoization (that is, storing intermediate results), then you're just brute forcing / simulating.
+ - If your problem is to optimize something and you always choose the same thing, then this is just a greedy algorithm
+ - It is common to model things as DP and then solve it differently (examples above). But you will also use concrete DPs in MANY problems
+- You have states, for which the answer depends on transitions to other states. The complexity is O(states) + O(transitions). Note that this can be sparse sometimes (binary search)
+- Relation DP = DAG
+- This is basically it. The difficulty is knowing what is your state, how the transitions work and specially how to calculate your DP efficiently
+ - For most problems, you can model a N*X or 2^N DP that solves it. For stuff like TSP this is it, but usually you have to optimize it
+- There are many well-known DP "kinds" (knapsack, Tree DP, game DP...), as well as specific optimizations to be applied in some contexts (sum of distincts up to N, matrix, D&C).
+ - Many of these I will not show today, and many of these I don't even know. However, I know some cool tricks, such as DP with updates
+- I am not that good at DP. But I think the best way to improve is by solving problems! If you do Codeforces you'll find many of them
+
+- Basic: 8
+ - https://codeforces.com/gym/106159/problem/C
+ - https://cses.fi/problemset/task/1633
+ - https://cses.fi/problemset/task/1746
+ - https://cses.fi/problemset/task/1744
+ - https://cses.fi/problemset/task/1729
+ - https://codeforces.com/contest/148/problem/E
+ - https://cses.fi/problemset/task/1681
+ - https://cses.fi/problemset/task/1680 (recovering answer!)
+- Actual problems: 5
+ - https://cses.fi/problemset/task/1731
+ - https://codeforces.com/contest/358/problem/D
+ - https://codeforces.com/contest/264/problem/C
+ - https://codeforces.com/contest/540/problem/D
+ - https://cses.fi/problemset/task/1130
+- Classic Optimizations: 4
+ - Psum: https://codeforces.com/contest/479/problem/E
+ - Seg: https://codeforces.com/problemset/gymProblem/102890/G
+ - Square root argument: https://cses.fi/problemset/task/1706
+ - Turning into a formula: Catalan
+- Classic problems: 9
+ - LIS: https://codeforces.com/contest/269/problem/B
+ - TSP: https://cses.fi/problemset/task/1690
+ - LCS: https://atcoder.jp/contests/dp/tasks/dp_f
+ - Knapsack: https://atcoder.jp/contests/dp/tasks/dp_d
+ - Counting sums: https://cses.fi/problemset/task/1635
+ - Edit distance: https://cses.fi/problemset/task/1639
+ - Game DP: https://cses.fi/problemset/task/1097
+ - Digit DP: https://cses.fi/problemset/task/2220
+ - Tile DP: https://cses.fi/problemset/task/2413
+- More problems: 7
+ - https://codeforces.com/contest/2165/problem/B
+ - https://codeforces.com/gym/106189/problem/D
+ - https://codeforces.com/contest/2183/problem/E (help on NT)
+ - https://codeforces.com/contest/508/problem/E
+ - https://codeforces.com/gym/106189/problem/J
+ - https://codeforces.com/contest/2115/problem/C (DP that uses another DP)
+ - https://codeforces.com/contest/2021/problem/D (hard, specially implementation)
