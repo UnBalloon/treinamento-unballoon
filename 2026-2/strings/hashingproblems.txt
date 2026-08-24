@@ -1,0 +1,16 @@
+Basic problems:
+https://cses.fi/problemset/task/1753
+https://cses.fi/problemset/task/1732
+Palindrome:
+https://cses.fi/problemset/task/1111
+https://cses.fi/problemset/task/2420
+Implementation test (time and collisions):
+https://codeforces.com/contest/113/problem/B
+https://codeforces.com/problemset/problem/514/C
+Interesting Div2D that use hashing:
+https://codeforces.com/problemset/problem/1979/D
+https://codeforces.com/problemset/problem/1984/D
+Other hashings (arrays, sets, trees):
+https://codeforces.com/problemset/problem/471/D
+https://atcoder.jp/contests/abc250/tasks/abc250_e?lang=en
+https://cses.fi/problemset/task/1700
