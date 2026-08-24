@@ -1,0 +1,59 @@
+- strings básicas: (15 min)
+	- notação: caractere, alfabeto, prefixo, sufixo, substring, concatenação, ordem lexicográfica, palíndromo, subsequência
+	- exemplos: palavra normal, lista de números, número em binário (alfabetos?)
+	-> problema: calcular o maior prefixo comum de 2 strings em O(N) (mostrar solução iterando)
+	-> problema: achar a maior subsequência comum de 2 strings (N^2) (citar solução com DP)
+	-> problema: achar o maior subpalíndromo de uma string em O(N^3) e O(N^2) (falar sobre) -> teremos versão O(NlogN) e é possível em O(N)
+- áreas e conteúdos de strings no mundo: (10 min)
+	- hashing: (+)
+		- existem vários tipos e pra várias estruturas, não só string
+	- prefixos, sufixos e substrings:
+		- pra uma string:
+			- Z Function
+			- KMP Automaton (+)
+			- Suffix Array
+			- Suffix Tree
+			- Suffix Automaton (+)
+		- pra múltiplas strings:
+			- Trie (+)
+			- Aho-Corasick (+)
+	- palíndromos:
+		- Manacher
+		- Palindromic Tree
+	-> recomendação: só aprender os assuntos com (+)
+- string hashing: (45 min)
+	-> problema: saber se string da query está no conjunto inicial de strings
+		- O(QlogS): com set de strings
+		- O(Qlog): com hashing
+	- ideia: transformar string em número e comparar números
+		- tentativa: base 26 (vai estourar)
+		- resposta: base aleatória e módulo primo grande (ex: 10^9+7)
+			- fica aleatório: pode acontecer colisão (qual probabilidade?)
+			- prova por polinômios, mostrar subtração e falar da raiz
+		- ganho a mais: se calcular prefixo a prefixo, dá pra achar o hashing de substring com estilo psum
+			- existe jeito esperto de fazer sem divisão, em O(1)
+			-> resolver maior palíndromo em O(NlogN)
+			- comparação de strings em O(logN)
+			-> fazer prefix array em O(Nlog^2N)
+	- ideia geral: função H "anti-injetiva"
+		- dá pra fazer de outras estruturas: árvore, conjunto...
+		- outras funções não polinomiais existem
+- kmp: (30 min)
+	-> problema: string matching
+		- trivial com hashing
+	- prefix function: pra todo prefixo, o maior prefixo-sufixo próprio (existem problemas usando isso)
+	- automaton: pra cada prefixo, qual é o maior prefixo feito ao adicionar um novo caractere
+		-> resolver string matching
+	-> problema required substring do CSES
+		- não funciona combinatória por conta do overlap
+		- DP: indíce formado e estado do matching, transição de pegar todo caractere
+	- pra entender como funciona, ver meu blog
+- trie: (20 min)
+	- tentar comprimir strings pelo prefixo, na forma de árvore
+	-> problema do conjunto das strings
+		- solução O(Q+N) com Trie
+	- útil pra problemas de múltiplas strings
+	-> problema da maratona UnBalloon de 2025 (maior string de tamaho até K fora do conjunto)
+		- DFS na Trie
+	- trie de números de K bits pode ser útil pra problemas bitwise
+	- Aho é só KMP na Trie

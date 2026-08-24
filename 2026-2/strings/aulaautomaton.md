@@ -1,0 +1,6 @@
+- definir autômato de sufixos (relação com prefixo - KMP)
+- definir endpos
+- definir classe de equivalência
+- falar da arvore de links (prova do tamanho linear)
+- código do algoritmo online de construção (falar que é amortizado)
+- questões do CSES
