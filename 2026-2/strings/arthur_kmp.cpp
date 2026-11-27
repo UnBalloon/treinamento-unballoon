@@ -32,24 +32,29 @@ struct KMP_DFA {
 
 
 int main(){
-	cin.tie(0)->sync_with_stdio(0);
-	string s, t; cin >> s >> t;
-	for(char& c : s)if (c != '?')c -= 'a';
-	for(char& c : t)c -= 'a';
-	KMP_DFA kmp(t);
-	int n = sz(s), m = sz(t);
-	vector dp(n+1, vector(m+1, 0));
-	for(int i = n-1; i >= 0; i--)for(int j = 0; j <= m; j++){
-		if (s[i] == '?'){
-			for(int c = 0; c < 26; c++){
-				int nj = kmp.dfa[j][c];
-				dp[i][j] = max(dp[i][j], (nj == m) + dp[i+1][nj]);
-			}
+	string t, p; cin >> t >> p;
+	string s = p + "#" + t;
+	int n = s.size();
+	vector<int> bordas(n+1);
+	// calcular as bordas
+	bordas[1] = 0;
+	for(int i = 2; i <= n; i++){
+		// segundo estado vivo mais a frente ate agora
+		int atual = bordas[i-1];
+		// vou colocar a letra s[i]
+		while (atual > 0 and s[atual] != s[i-1]){
+			atual = bordas[atual];
 		}
-		else {
-			int nj = kmp.dfa[j][s[i]]; 
-			dp[i][j] = (nj == m) + dp[i+1][nj];
-		}
+		// estado vai avancar		
+		if (s[atual] == s[i-1])bordas[i] = atual + 1;
+		// recuamos ate chegar no 0, que nao avancou
+		else bordas[i] = atual;
 	}
-	cout << dp[0][0] << endl;
+	// bordas[0-p.size()] = padrao + #
+	// bordas[p.size()+1] = texto
+	int matchings = 0;
+	for(int i = p.size()+1; i <= s.size(); i++){
+		if (bordas[i] == p.size())matchings++;
+	}
+	cout << matchings << endl;
 }
